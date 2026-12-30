@@ -127,10 +127,9 @@
       scrollTrigger: { trigger: el, start: 'top 88%' } });
   });
 
-  gsap.set('.hero-eyebrow, .hero-title, .hero-side, .hero-ctas', { opacity:0, y: 20 });
+  gsap.set('.hero-eyebrow, .hero-title, .hero-ctas', { opacity:0, y: 20 });
   gsap.to('.hero-eyebrow', { opacity:1, y:0, duration:1, delay:0.4, ease:'power3.out' });
   gsap.to('.hero-title', { opacity:1, y:0, duration:1.1, delay:0.55, ease:'power3.out' });
-  gsap.to('.hero-side', { opacity:1, y:0, duration:1, delay:0.75, ease:'power3.out' });
   gsap.to('.hero-ctas', { opacity:1, y:0, duration:1, delay:0.9, ease:'power3.out' });
 
   /* ========== CONTACT FORM — EmailJS ========== */
