@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Utkarsh Singh — Full-Stack Developer</title>
+<meta name="description" content="Utkarsh Singh — CSE student at PSIT and aspiring full-stack developer, building web and AI-powered products." />
+<meta property="og:title" content="Utkarsh Singh — Full-Stack Developer" />
+<meta property="og:description" content="CSE student at PSIT and aspiring full-stack developer, building web and AI-powered products." />
+<meta property="og:type" content="website" />
+<link rel="icon" type="image/png" href="assets/logo/icon-mark-square.png" />
+
+<!-- Google Fonts (requires internet at runtime — see README to self-host if needed) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="loader">
+  <div class="mark"><img src="assets/logo/icon-mark.png" alt="Utkode" /></div>
+  <div class="status" id="loader-status">Loading experience...</div>
+  <div class="bar"><span id="loader-bar"></span></div>
+</div>
+
+<div id="cursor"><span class="label"></span></div>
+
+<header id="site-header">
+  <a href="#hero" class="logo"><img src="assets/logo/icon-mark.png" alt="Utkode" />Utkode</a>
+  <nav class="primary">
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="cta-pill desktop-only">Let's Work Together</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div id="mobile-menu">
+  <a href="#about">About</a>
+  <a href="#work">Work</a>
+  <a href="#skills">Skills</a>
+  <a href="#services">Services</a>
+  <a href="#contact">Contact</a>
+  <a href="#contact" class="cta-pill">Let's Work Together</a>
+</div>
+
+<main>
+
+  <section id="hero">
+    <div class="hero-glow cyan"></div>
+    <div class="hero-glow lemon"></div>
+    <div id="hero-canvas-wrap"><canvas id="hero-canvas" width="768" height="768"></canvas></div>
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">Full-Stack Developer</div>
+        <h1 class="hero-title display">Building digital experiences that people remember.</h1>
+        <div class="hero-ctas">
+          <a href="#work" class="btn btn-solid" data-hover="View">View My Work</a>
+          <a href="#contact" class="btn btn-line" data-hover="Talk">Let's Work Together</a>
+        </div>
+      </div>
+      <div></div>
+      <p class="hero-side">CSE student at PSIT, building full-stack and AI-powered products one project at a time.</p>
+    </div>
+    <div id="scroll-indicator"><span>Scroll to explore</span><div class="arrow"><span></span></div></div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="wrap">
+      <div class="section-head"><h2 class="section-title reveal">More than<br>a developer.</h2></div>
+      <div class="about-body">
+        <div class="reveal">
+          <p>I'm a CSE student at PSIT and an aspiring full-stack developer — currently building my skills across the stack, from interfaces to APIs.</p>
+          <p>I'm learning, building, and growing with the PSIT developer community along the way, one project and one problem at a time.</p>
+        </div>
+        <div class="stat-list reveal">
+          <div class="stat"><div class="num display">7.2</div><div class="label">CGPA</div></div>
+          <div class="stat"><div class="num display">90+</div><div class="label">LeetCode Problems</div></div>
+          <div class="stat"><div class="num display">1</div><div class="label">Live Project — More Coming</div></div>
+          <div class="stat text-cell"><div class="num">Learning, building and growing with the PSIT developer community.</div><div class="label">Community</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>Full-Stack Development</span><span>React.js</span><span>Node.js</span><span>AI Products</span><span>Always Learning</span>
+      <span>Full-Stack Development</span><span>React.js</span><span>Node.js</span><span>AI Products</span><span>Always Learning</span>
+    </div>
+  </div>
+
+  <section id="work" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title reveal">Selected work</h2>
+        <p class="section-note reveal">Early-stage, but built end to end — with more on the way.</p>
+      </div>
+
+      <div class="project reveal" data-hover="View">
+        <div class="project-visual" style="background:none;padding:0;">
+          <img src="assets/projects/omnigen-hero.jpg" alt="OmniGen — AI creative platform interface" style="width:100%;height:100%;object-fit:cover;" />
+        </div>
+        <div>
+          <div class="project-cat">AI Web Application</div>
+          <h3 class="project-title display">OmniGen — AI Image Generator</h3>
+          <p class="project-desc">OmniGen turns a single prompt into branded campaigns, product shots and high-converting creative — generate and customize AI images using prompts and reference images.</p>
+          <div class="project-tech"><span>24x creative variants</span><span>~11s generation time</span><span>96% brand consistency</span></div>
+          <div class="project-tech"><span>React.js</span><span>Tailwind CSS</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>AI API</span><span>Cloudinary</span></div>
+          <img src="assets/projects/omnigen-concepts.jpg" alt="OmniGen campaign concepts" style="width:100%;border:1px solid var(--line);margin-bottom:20px;" />
+          <a href="https://github.com/2k25cse2513710-e?tab=projects" class="project-link" data-hover="Open">View on GitHub <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="project reveal" data-hover="View">
+        <div class="project-visual pending"><span class="glyph">+</span></div>
+        <div>
+          <div class="project-cat">In Progress</div>
+          <h3 class="project-title display">Project Two — coming soon</h3>
+          <p class="project-desc">The next build is in motion. Check back soon, or get in touch if you'd like to build it together.</p>
+          <a href="#contact" class="project-link" data-hover="Talk">Let's build it <span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title reveal">Skills</h2>
+        <p class="section-note reveal">The languages and tools I use most, across the stack.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-cat reveal"><h3>Frontend</h3><ul><li>React.js</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Tailwind CSS</li></ul></div>
+        <div class="skill-cat reveal"><h3>Backend</h3><ul><li>Node.js</li><li>Express.js</li></ul></div>
+        <div class="skill-cat reveal"><h3>Database</h3><ul><li>MongoDB</li></ul></div>
+        <div class="skill-cat reveal"><h3>AI</h3><ul><li>AI Image APIs</li><li>Cloudinary</li><li>Prompt-Based Generation</li></ul></div>
+        <div class="skill-cat reveal"><h3>Tools</h3><ul><li>Git</li><li>GitHub</li><li>VS Code</li></ul></div>
+        <div class="skill-cat reveal"><h3>Also Learning</h3><ul><li>R Programming</li><li>Power BI</li><li>Generative AI</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="wrap">
+      <div class="section-head"><h2 class="section-title reveal">Let's build something<br>worth remembering.</h2></div>
+      <div class="services-list reveal">
+        <div class="service-row"><h3>Frontend Interfaces</h3><div class="tech">React · Tailwind CSS</div><p>Clean, responsive interfaces built with attention to detail.</p></div>
+        <div class="service-row"><h3>Full-Stack Web Applications</h3><div class="tech">React · Node.js · MongoDB</div><p>End-to-end apps — frontend, API and database working together.</p></div>
+        <div class="service-row"><h3>AI-Powered Features</h3><div class="tech">AI APIs · Cloudinary</div><p>Prompt-based and generative features woven into a real product.</p></div>
+        <div class="service-row"><h3>Landing Pages &amp; Portfolios</h3><div class="tech">React · Tailwind CSS</div><p>Focused single pages built to load fast and make an impression.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="section alt">
+    <div class="wrap">
+      <div class="section-head"><h2 class="section-title reveal">Why work with me</h2></div>
+      <div class="why-grid reveal">
+        <div class="why-cell"><p>Currently learning, always building</p></div>
+        <div class="why-cell"><p>Detail-oriented</p></div>
+        <div class="why-cell"><p>Fast learner</p></div>
+        <div class="why-cell"><p>Full-stack curiosity</p></div>
+        <div class="why-cell"><p>Clear communication</p></div>
+        <div class="why-cell"><p>Room to grow with you</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="achievements" class="section">
+    <div class="wrap">
+      <div class="section-head"><h2 class="section-title reveal">Achievements</h2></div>
+      <div class="achieve-list reveal">
+        <div class="achieve-row"><span>90+ LeetCode Problems</span><span class="tag">Competitive Programming</span></div>
+        <div class="achieve-row"><span>Clear Communication</span><span class="tag">Soft Skills</span></div>
+        <div class="achieve-row"><span>PSIT Developer Community</span><span class="tag">Involvement</span></div>
+      </div>
+
+      <div style="margin-top:80px;">
+        <h3 class="display" style="font-size:20px;margin-bottom:6px;">Certifications</h3>
+        <p style="color:var(--ink-dim);font-size:14px;margin-bottom:6px;">Open or download each certificate.</p>
+        <div class="cert-grid">
+          <div class="cert-card"><div class="cert-icon">H5</div><h4>HTML5</h4><a href="assets/certificates/html5-certificate.pdf" target="_blank" data-hover="Open">View certificate ↗</a></div>
+          <div class="cert-card"><div class="cert-icon">C3</div><h4>CSS3</h4><a href="assets/certificates/css3-certificate.pdf" target="_blank" data-hover="Open">View certificate ↗</a></div>
+          <div class="cert-card"><div class="cert-icon">PB</div><h4>Power BI</h4><a href="assets/certificates/power-bi-certificate.pdf" target="_blank" data-hover="Open">View certificate ↗</a></div>
+          <div class="cert-card"><div class="cert-icon">R</div><h4>R Programming</h4><a href="assets/certificates/r-programming-certificate.pdf" target="_blank" data-hover="Open">View certificate ↗</a></div>
+          <div class="cert-card"><div class="cert-icon">AI</div><h4>Generative AI Art</h4><a href="assets/certificates/generative-ai-art-certificate.pdf" target="_blank" data-hover="Open">View certificate ↗</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="social" class="section alt">
+    <div class="wrap">
+      <div class="section-head"><h2 class="section-title reveal">Building beyond code</h2></div>
+      <div>
+        <p class="reveal">I'm part of the PSIT developer community — learning in public, sharing what I build, and growing alongside other student developers.</p>
+        <div class="social-links reveal">
+          <a href="https://github.com/2k25cse2513710-e?tab=projects" data-hover="Open">GitHub <span>→</span></a>
+          <a href="https://www.linkedin.com/in/" data-hover="Open">LinkedIn <span class="note">(add your username)</span></a>
+          <a href="https://youtube.com/@utkarshsingh-j4u7z?si=VL0f8AMXL1qwiB8W" data-hover="Open">YouTube <span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="reveal">
+          <h2 class="section-title display" style="margin-bottom:20px;">Have an idea?<br>Let's build it.</h2>
+          <p class="lead">Whether it's a portfolio, a web app, or an AI-powered idea you want to bring to life — let's create something worth remembering.</p>
+          <a href="#contact-form" class="btn btn-solid" data-hover="Start">Start a Project</a>
+          <div class="contact-meta">
+            <a href="mailto:2k25cse2513710@gmail.com">2k25cse2513710@gmail.com</a>
+            <a href="https://www.linkedin.com/in/">LinkedIn ↗</a>
+            <a href="https://github.com/2k25cse2513710-e?tab=projects">GitHub ↗</a>
+          </div>
+        </div>
+        <form id="contact-form" class="reveal">
+          <div class="field"><label for="f-name">Name</label><input id="f-name" name="from_name" type="text" required placeholder="Your name" /></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="reply_to" type="email" required placeholder="you@email.com" /></div>
+          <div class="field">
+            <label for="f-type">Project Type</label>
+            <select id="f-type" name="project_type">
+              <option>Portfolio Website</option>
+              <option>Business Website</option>
+              <option>Web Application</option>
+              <option>AI-Powered Feature</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required placeholder="Tell me a bit about the project"></textarea></div>
+          <button type="submit" class="submit-btn">Let's Build</button>
+          <div class="form-status" id="form-status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="final-cta">
+    <div class="wrap">
+      <h2 class="display reveal">Your next website could look like this. Let's make it happen.</h2>
+      <a href="#contact" class="btn btn-solid reveal" data-hover="Start">Start a Project →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-logo"><img src="assets/logo/icon-mark.png" alt="Utkode" /><span>Utkode — Utkarsh Singh</span></div>
+    <span>Built with curiosity + code</span>
+    <div style="display:flex;align-items:center;gap:18px;">
+      <div class="f-links"><a href="https://github.com/2k25cse2513710-e?tab=projects">GitHub</a><a href="https://youtube.com/@utkarshsingh-j4u7z?si=VL0f8AMXL1qwiB8W">YouTube</a><a href="https://www.linkedin.com/in/">LinkedIn</a></div>
+      <span>© 2026</span>
+    </div>
+  </div>
+</footer>
+
+<!-- GSAP + ScrollTrigger + Lenis (smooth scroll) + EmailJS SDK — all via CDN, require internet at runtime -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.14/lenis.min.js"></script>
+<!--
+  EmailJS powers the contact form below.
+  1. Create a free account at https://www.emailjs.com
+  2. Add an Email Service and a Template with fields: from_name, reply_to, project_type, message
+  3. Replace the three placeholders in js/main.js with your real IDs (see README).
+-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/emailjs-com/3.2.0/email.min.js"></script>
+
+<script src="js/main.js"></script>
+</body>
+</html>
