@@ -91,7 +91,7 @@
     });
   }
 
-  /* ========== HERO — REAL 360 PHOTO TURNTABLE, SCROLL-SCRUBBED ========== */
+  /* ========== HERO — REAL 360 PHOTO TURNTABLE ========== */
   const canvas = document.getElementById('hero-canvas');
   const ctx = canvas.getContext('2d');
 
@@ -104,22 +104,20 @@
   drawFrame(0);
   heroImages[0].onload = () => drawFrame(0);
 
-  const scrollIndicator = document.getElementById('scroll-indicator');
-
-  ScrollTrigger.create({
-    trigger: '#hero',
-    start: 'top top',
-    end: '+=140%',
-    pin: true,
-    pinSpacing: true,
-    scrub: 0.5,
-    onUpdate: (self) => {
-      const progress = self.progress; // 0 -> 1, first frame === last frame
-      const frameIndex = Math.min(TOTAL_FRAMES - 1, Math.round(progress * (TOTAL_FRAMES - 1)));
-      drawFrame(frameIndex);
-      scrollIndicator.style.opacity = Math.max(0, 1 - progress * 6);
+  let heroSpinActive = true;
+  function finishHeroSpin() {
+    if (!heroSpinActive) return;
+    heroSpinActive = false;
+    canvas.classList.add('hero-spin-stopped');
+    window.removeEventListener('scroll', finishHeroSpin);
+  }
+  window.addEventListener('scroll', finishHeroSpin, { passive: true });
+  canvas.addEventListener('animationend', (event) => {
+    if (event.animationName === 'spinOnce') {
+      heroSpinActive = false;
+      window.removeEventListener('scroll', finishHeroSpin);
     }
-  });
+  }, { once: true });
 
   /* ========== SCROLL REVEALS ========== */
   gsap.utils.toArray('.reveal').forEach((el) => {
