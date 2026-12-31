@@ -114,7 +114,10 @@
     <div class="wrap">
       <div class="section-head">
         <h2 class="section-title reveal">Selected work</h2>
-        <p class="section-note reveal">Early-stage, but built end to end — with more on the way.</p>
+        <div class="section-tools reveal">
+          <p class="section-note">Early-stage, but built end to end — with more on the way.</p>
+          <button id="add-project-trigger" class="admin-add" type="button" data-admin-add hidden aria-label="Add project" aria-haspopup="dialog" aria-controls="add-project-dialog">+</button>
+        </div>
       </div>
 
       <div class="project reveal" data-hover="View">
@@ -132,25 +135,214 @@
         </div>
       </div>
 
-      <div class="project reveal" data-hover="View">
-        <div class="project-visual pending"><span class="glyph">+</span></div>
-        <div>
-          <div class="project-cat">In Progress</div>
-          <h3 class="project-title display">Project Two — coming soon</h3>
-          <p class="project-desc">The next build is in motion. Check back soon, or get in touch if you'd like to build it together.</p>
-          <a href="#contact" class="project-link" data-hover="Talk">Let's build it <span>→</span></a>
+      <div id="project-list">
+        <div class="project project-invite reveal">
+          <div>
+            <div class="project-cat">Have an idea?</div>
+            <h3 class="project-title display">Let's build it.</h3>
+            <p class="project-desc">Have a project in mind? Get in touch and let's make it happen.</p>
+          </div>
+          <a href="#contact" class="project-link" data-hover="Talk">Let's build it <span>&rarr;</span></a>
         </div>
+      </div>
+
+      <div class="project-admin-tools">
+        <button id="manage-projects" class="admin-trigger" type="button" aria-haspopup="dialog" aria-controls="admin-pin-dialog" aria-label="Unlock admin mode" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V7a4 4 0 1 1 8 0v3" /></svg>
+          <span>Admin</span>
+        </button>
+        <p id="project-admin-status" class="admin-status" role="status" aria-live="polite"></p>
       </div>
     </div>
   </section>
+
+  <dialog id="admin-pin-dialog" class="portfolio-dialog" aria-labelledby="admin-pin-title">
+    <div class="dialog-content">
+      <div class="dialog-heading">
+        <div>
+          <p class="project-cat">Portfolio admin</p>
+          <h2 id="admin-pin-title" class="dialog-title display">Enter PIN</h2>
+        </div>
+        <button class="dialog-close" type="button" aria-label="Close PIN prompt">&times;</button>
+      </div>
+      <form id="admin-pin-form" class="dialog-form">
+        <div class="dialog-field">
+          <label for="admin-pin">Admin PIN</label>
+          <input id="admin-pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" required />
+        </div>
+        <p id="admin-pin-error" class="dialog-message" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="dialog-cancel" type="button">Cancel</button>
+          <button class="dialog-submit" type="submit">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="add-project-dialog" class="portfolio-dialog" aria-labelledby="add-project-title">
+    <div class="dialog-content">
+      <div class="dialog-heading">
+        <div>
+          <p class="project-cat">Project admin</p>
+          <h2 id="add-project-title" class="dialog-title display">Add New Project</h2>
+        </div>
+        <button class="dialog-close" type="button" aria-label="Close project form">&times;</button>
+      </div>
+      <form id="add-project-form" class="dialog-form">
+        <div class="dialog-field">
+          <label for="project-type">Project type</label>
+          <select id="project-type" name="type">
+            <option>Full-Stack</option>
+            <option>AI / ML</option>
+            <option>Portfolio Website</option>
+            <option>Web App</option>
+            <option>UI/UX</option>
+          </select>
+        </div>
+        <div class="dialog-field">
+          <label for="project-name">Project name</label>
+          <input id="project-name" name="name" type="text" maxlength="100" required />
+        </div>
+        <div class="dialog-field">
+          <label for="project-skills">Skills / tech stack <span>(comma-separated)</span></label>
+          <input id="project-skills" name="skills" type="text" placeholder="React, Node.js, PostgreSQL" />
+        </div>
+        <div class="dialog-field">
+          <label for="project-description">Description</label>
+          <textarea id="project-description" name="description" rows="4" maxlength="1000" required></textarea>
+        </div>
+        <div class="dialog-field">
+          <label for="project-image">Project image URL <span>(optional)</span></label>
+          <input id="project-image" name="image" type="url" placeholder="https://example.com/project.jpg" />
+          <input id="project-image-file" name="imageFile" type="file" accept="image/png,image/jpeg,image/gif,image/webp" aria-label="Or upload a project image" />
+        </div>
+        <p id="add-project-error" class="dialog-message" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="dialog-cancel" type="button">Cancel</button>
+          <button class="dialog-submit" type="submit">Add Project</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="add-certificate-dialog" class="portfolio-dialog" aria-labelledby="add-certificate-title">
+    <div class="dialog-content">
+      <div class="dialog-heading">
+        <div>
+          <p class="project-cat">Portfolio admin</p>
+          <h2 id="add-certificate-title" class="dialog-title display">Add Certificate</h2>
+        </div>
+        <button class="dialog-close" type="button" aria-label="Close certificate form">&times;</button>
+      </div>
+      <form id="add-certificate-form" class="dialog-form">
+        <div class="dialog-field">
+          <label for="certificate-name">Certificate name</label>
+          <input id="certificate-name" name="name" type="text" maxlength="120" required />
+        </div>
+        <div class="dialog-field">
+          <label for="certificate-badge">Short badge / initials</label>
+          <input id="certificate-badge" name="badge" type="text" maxlength="5" required />
+        </div>
+        <div class="dialog-field">
+          <label for="certificate-issuer">Issuing organization</label>
+          <input id="certificate-issuer" name="issuer" type="text" maxlength="120" required />
+        </div>
+        <div class="dialog-field">
+          <label for="certificate-credential">Credential URL <span>(or upload a file)</span></label>
+          <input id="certificate-credential" name="credentialUrl" type="url" placeholder="https://example.com/credential" />
+          <input id="certificate-credential-file" name="credentialFile" type="file" accept="application/pdf,image/png,image/jpeg,image/gif,image/webp" aria-label="Or upload a certificate file" />
+        </div>
+        <div class="dialog-field">
+          <label for="certificate-image">Image URL <span>(optional)</span></label>
+          <input id="certificate-image" name="imageUrl" type="url" />
+          <input id="certificate-image-file" name="imageFile" type="file" accept="image/png,image/jpeg,image/gif,image/webp" aria-label="Or upload a certificate image" />
+        </div>
+        <p id="add-certificate-error" class="dialog-message" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="dialog-cancel" type="button">Cancel</button>
+          <button class="dialog-submit" type="submit">Add Certificate</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="add-skill-dialog" class="portfolio-dialog" aria-labelledby="add-skill-title">
+    <div class="dialog-content">
+      <div class="dialog-heading">
+        <div>
+          <p class="project-cat">Portfolio admin</p>
+          <h2 id="add-skill-title" class="dialog-title display">Add Skill</h2>
+        </div>
+        <button class="dialog-close" type="button" aria-label="Close skill form">&times;</button>
+      </div>
+      <form id="add-skill-form" class="dialog-form">
+        <div class="dialog-field">
+          <label for="skill-name">Skill name</label>
+          <input id="skill-name" name="name" type="text" maxlength="80" required />
+        </div>
+        <div class="dialog-field">
+          <label for="skill-category">Category</label>
+          <input id="skill-category" name="category" type="text" maxlength="60" required />
+        </div>
+        <div class="dialog-field">
+          <label for="skill-level">Proficiency level <span>(optional)</span></label>
+          <select id="skill-level" name="level">
+            <option value="">Not specified</option>
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+          </select>
+        </div>
+        <p id="add-skill-error" class="dialog-message" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="dialog-cancel" type="button">Cancel</button>
+          <button class="dialog-submit" type="submit">Add Skill</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="add-service-dialog" class="portfolio-dialog" aria-labelledby="add-service-title">
+    <div class="dialog-content">
+      <div class="dialog-heading">
+        <div>
+          <p class="project-cat">Portfolio admin</p>
+          <h2 id="add-service-title" class="dialog-title display">Add Service</h2>
+        </div>
+        <button class="dialog-close" type="button" aria-label="Close service form">&times;</button>
+      </div>
+      <form id="add-service-form" class="dialog-form">
+        <div class="dialog-field">
+          <label for="service-title">Service title</label>
+          <input id="service-title" name="title" type="text" maxlength="120" required />
+        </div>
+        <div class="dialog-field">
+          <label for="service-description">Short description</label>
+          <textarea id="service-description" name="description" rows="4" maxlength="500" required></textarea>
+        </div>
+        <div class="dialog-field">
+          <label for="service-icon-tag">Icon / tag <span>(optional)</span></label>
+          <input id="service-icon-tag" name="iconTag" type="text" maxlength="80" placeholder="e.g. React · Tailwind" />
+        </div>
+        <p id="add-service-error" class="dialog-message" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="dialog-cancel" type="button">Cancel</button>
+          <button class="dialog-submit" type="submit">Add Service</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
 
   <section id="skills" class="section alt">
     <div class="wrap">
       <div class="section-head">
         <h2 class="section-title reveal">Skills</h2>
-        <p class="section-note reveal">The languages and tools I use most, across the stack.</p>
+        <div class="section-tools reveal">
+          <p class="section-note">The languages and tools I use most, across the stack.</p>
+          <button id="add-skill-trigger" class="admin-add" type="button" data-admin-add hidden aria-label="Add skill" aria-haspopup="dialog" aria-controls="add-skill-dialog">+</button>
+        </div>
       </div>
-      <div class="skills-grid">
+      <div class="skills-grid" id="skills-grid">
         <div class="skill-cat reveal"><h3>Frontend</h3><ul><li>React.js</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Tailwind CSS</li></ul></div>
         <div class="skill-cat reveal"><h3>Backend</h3><ul><li>Node.js</li><li>Express.js</li></ul></div>
         <div class="skill-cat reveal"><h3>Database</h3><ul><li>MongoDB</li></ul></div>
@@ -163,8 +355,11 @@
 
   <section id="services" class="section">
     <div class="wrap">
-      <div class="section-head"><h2 class="section-title reveal">Let's build something<br>worth remembering.</h2></div>
-      <div class="services-list reveal">
+      <div class="section-head">
+        <h2 class="section-title reveal">Let's build something<br>worth remembering.</h2>
+        <button id="add-service-trigger" class="admin-add reveal" type="button" data-admin-add hidden aria-label="Add service" aria-haspopup="dialog" aria-controls="add-service-dialog">+</button>
+      </div>
+      <div class="services-list reveal" id="services-list">
         <div class="service-row"><h3>Frontend Interfaces</h3><div class="tech">React · Tailwind CSS</div><p>Clean, responsive interfaces built with attention to detail.</p></div>
         <div class="service-row"><h3>Full-Stack Web Applications</h3><div class="tech">React · Node.js · MongoDB</div><p>End-to-end apps — frontend, API and database working together.</p></div>
         <div class="service-row"><h3>AI-Powered Features</h3><div class="tech">AI APIs · Cloudinary</div><p>Prompt-based and generative features woven into a real product.</p></div>
@@ -197,14 +392,19 @@
       </div>
 
       <div style="margin-top:80px;">
-        <h3 class="display" style="font-size:20px;margin-bottom:6px;">Certifications</h3>
-        <p style="color:var(--text-secondary);font-size:14px;margin-bottom:6px;">Open or download each certificate.</p>
-        <div class="cert-grid">
+        <div class="certificate-heading">
+          <div>
+            <h3 class="display" style="font-size:20px;margin-bottom:6px;">Certifications</h3>
+            <p style="color:var(--text-secondary);font-size:14px;margin-bottom:6px;">Open or download each certificate.</p>
+          </div>
+        </div>
+        <div class="cert-grid" id="certificate-grid">
           <div class="cert-card"><div class="cert-icon">H5</div><h4>HTML5</h4><a href="assets/certificates/html5-certificate.pdf" target="_blank" data-hover="Open">View certificate ↗</a></div>
           <div class="cert-card"><div class="cert-icon">C3</div><h4>CSS3</h4><a href="assets/certificates/css3-certificate.pdf" target="_blank" data-hover="Open">View certificate ↗</a></div>
           <div class="cert-card"><div class="cert-icon">PB</div><h4>Power BI</h4><a href="assets/certificates/power-bi-certificate.pdf" target="_blank" data-hover="Open">View certificate ↗</a></div>
           <div class="cert-card"><div class="cert-icon">R</div><h4>R Programming</h4><a href="assets/certificates/r-programming-certificate.pdf" target="_blank" data-hover="Open">View certificate ↗</a></div>
           <div class="cert-card"><div class="cert-icon">AI</div><h4>Generative AI Art</h4><a href="assets/certificates/generative-ai-art-certificate.pdf" target="_blank" data-hover="Open">View certificate ↗</a></div>
+          <button id="add-certificate-trigger" class="admin-add admin-add-card" type="button" data-admin-add hidden aria-label="Add certificate" aria-haspopup="dialog" aria-controls="add-certificate-dialog">+</button>
         </div>
       </div>
     </div>
@@ -290,6 +490,7 @@
 -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/emailjs-com/3.2.0/email.min.js"></script>
 
+<script src="js/admin.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
