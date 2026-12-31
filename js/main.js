@@ -194,7 +194,7 @@
     addProjectTrigger.hidden = !unlocked;
     manageProjectsButton.setAttribute('aria-pressed', String(unlocked));
     manageProjectsButton.setAttribute('aria-label', unlocked ? 'Lock admin mode' : 'Unlock admin mode');
-    manageProjectsButton.querySelector('span').textContent = unlocked ? 'Lock' : 'Admin';
+    manageProjectsButton.title = unlocked ? 'Lock admin mode' : 'Unlock admin mode';
     renderCustomProjects();
     window.dispatchEvent(new CustomEvent('portfolio-admin-mode-change', {
       detail: { unlocked }

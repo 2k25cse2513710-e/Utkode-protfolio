@@ -120,6 +120,7 @@
   .logo img{height:30px;width:auto;}
   .logo .dot{color:var(--accent);}
   nav.primary{display:flex;align-items:center;gap:40px;}
+  .nav-controls{display:flex;align-items:center;gap:8px;}
   nav.primary .links{display:flex;gap:34px;}
   nav.primary .links a{font-size:13.5px;color:var(--text-secondary);position:relative;padding-bottom:2px;transition:color .3s var(--ease);}
   nav.primary .links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--accent);transition:width .3s var(--ease);}
@@ -251,12 +252,14 @@
   .project-invite .project-title{margin-bottom:8px;}
   .project-invite .project-desc{margin-bottom:0;}
   .project-invite .project-link{justify-self:end;}
-  .project-admin-tools{display:flex;flex-direction:column;align-items:flex-end;margin-top:14px;}
+  .project-admin-tools{display:flex;flex-direction:column;align-items:flex-end;}
   .section-tools{display:flex;align-items:center;justify-content:flex-end;gap:16px;}
-  .admin-trigger{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid transparent;border-radius:8px;color:var(--text-secondary);font-size:11px;transition:background-color .25s ease,color .25s ease,border-color .25s ease;}
-  .admin-trigger svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
-  .admin-trigger:hover{color:var(--accent);background:var(--bg-surface);border-color:var(--border-subtle);}
-  .admin-trigger[aria-pressed="true"]{color:var(--accent);background:var(--bg-surface);border-color:var(--border-subtle);}
+  .admin-trigger{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;flex:none;border:1px solid var(--border-subtle);border-radius:50%;background:var(--bg-surface);color:var(--text-secondary);transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .25s ease;}
+  .admin-trigger svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+  .admin-trigger .icon-unlocked,.admin-trigger[aria-pressed="true"] .icon-locked{display:none;}
+  .admin-trigger[aria-pressed="true"] .icon-unlocked{display:block;}
+  .admin-trigger:hover{color:var(--accent);background:var(--bg-main);border-color:var(--accent);}
+  .admin-trigger[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);}
   .admin-add{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;flex:none;border:1px solid var(--border-subtle);border-radius:50%;background:var(--bg-surface);color:var(--accent);font-size:23px;line-height:1;transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .25s ease;}
   .admin-add:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-foreground);transform:scale(1.05);}
   .admin-add-card{justify-self:end;align-self:start;}
@@ -283,7 +286,7 @@
   .certificate-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;}
   @media (max-width:900px){.section-tools{gap:10px;}.section-tools .section-note{max-width:220px;}}
   @media (max-width:760px){.services-list .service-row{grid-template-columns:1fr auto;}.services-list .service-row h3{grid-column:1;}.services-list .service-row .tech,.services-list .service-row p{grid-column:1/-1;}.services-list .service-row .service-remove{grid-column:2;grid-row:1;}}
-  @media (max-width:560px){.section-tools .section-note{max-width:180px;font-size:12px;}.admin-add{width:34px;height:34px;}}
+  @media (max-width:560px){.section-tools .section-note{max-width:180px;font-size:12px;}.admin-add{width:34px;height:34px;}.nav-controls{gap:6px;}.admin-trigger,.theme-toggle{width:36px;height:36px;}}
 
   .portfolio-dialog{width:min(540px,calc(100% - 32px));max-height:calc(100vh - 32px);margin:auto;padding:0;overflow-y:auto;border:1px solid var(--border-subtle);border-radius:18px;background:var(--bg-surface);color:var(--text-primary);box-shadow:var(--shadow-raised);}
   .portfolio-dialog::backdrop{background:var(--dialog-backdrop);backdrop-filter:blur(3px);}
