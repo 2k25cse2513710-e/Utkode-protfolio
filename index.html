@@ -9,6 +9,15 @@
 <meta property="og:description" content="CSE student at PSIT and aspiring full-stack developer, building web and AI-powered products." />
 <meta property="og:type" content="website" />
 <link rel="icon" type="image/png" href="assets/logo/icon-mark-square.png" />
+<script>
+  (() => {
+    const savedTheme = localStorage.getItem('portfolio-theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (savedTheme === 'dark' || (savedTheme !== 'light' && prefersDark)) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  })();
+</script>
 
 <!-- Google Fonts (requires internet at runtime — see README to self-host if needed) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,6 +47,10 @@
       <a href="#contact">Contact</a>
     </div>
     <a href="#contact" class="cta-pill desktop-only">Let's Work Together</a>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z" /></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg>
+    </button>
   </nav>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
     <span></span><span></span><span></span>

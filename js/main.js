@@ -10,6 +10,20 @@
 
   if (window.emailjs) { emailjs.init(EMAILJS_PUBLIC_KEY); }
 
+  const themeToggle = document.getElementById('theme-toggle');
+  function setTheme(theme) {
+    const isDark = theme === 'dark';
+    document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+    themeToggle.setAttribute('aria-pressed', String(isDark));
+    themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+  themeToggle.addEventListener('click', () => {
+    const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(nextTheme);
+    localStorage.setItem('portfolio-theme', nextTheme);
+  });
+
   /* ========== LOADER (real preload progress, tied to hero frames) ========== */
   const loaderBar = document.getElementById('loader-bar');
   const loaderStatus = document.getElementById('loader-status');
