@@ -328,7 +328,6 @@
   });
 
   /* ========== LOADER (real preload progress, tied to hero frames) ========== */
-  const loaderBar = document.getElementById('loader-bar');
   const loaderStatus = document.getElementById('loader-status');
   const loader = document.getElementById('loader');
 
@@ -340,9 +339,7 @@
   let loadedCount = 0;
 
   function updateLoader(){
-    const pct = Math.round((loadedCount / TOTAL_FRAMES) * 100);
-    loaderBar.style.width = pct + '%';
-    if (pct >= 100) {
+    if (loadedCount >= TOTAL_FRAMES) {
       loaderStatus.textContent = 'Welcome';
       setTimeout(() => loader.classList.add('done'), 300);
     }

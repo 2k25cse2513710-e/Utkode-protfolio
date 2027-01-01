@@ -94,12 +94,38 @@
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     gap:22px;
   }
-  #loader .mark{font-family:var(--display);font-size:15vw;line-height:1;color:var(--text-primary);}
-  #loader .mark img{width:min(22vw,180px);height:auto;}
+  #loader .mark{font-family:var(--display);font-size:15vw;line-height:1;color:var(--text-primary);position:relative;}
+  #loader .mark img{width:min(22vw,180px);height:auto;position:relative;z-index:1;animation:loader-bounce 1s infinite;}
+  #loader .mark::after{
+    content:'';position:absolute;left:50%;bottom:-12px;width:56%;height:12px;
+    border-radius:50%;background:var(--accent);opacity:.24;
+    transform:translateX(-50%);animation:loader-shadow 1s infinite;
+  }
   #loader .status{font-size:12px;letter-spacing:0.08em;color:var(--text-secondary);}
-  #loader .bar{width:220px;height:2px;background:var(--border-subtle);position:relative;overflow:hidden;border-radius:2px;}
-  #loader .bar span{position:absolute;left:0;top:0;bottom:0;width:0%;background:var(--accent);}
-  #loader.done{opacity:0;visibility:hidden;transition:background-color .25s ease,color .25s ease,border-color .25s ease,opacity .7s var(--ease),visibility .7s;}
+  #loader .dots{display:flex;align-items:center;gap:8px;height:12px;}
+  #loader .dots span{
+    width:7px;height:7px;border-radius:50%;background:var(--accent);
+    animation:loader-dot .6s infinite alternate cubic-bezier(.4,0,.6,1);
+  }
+  #loader .dots span:nth-child(2){animation-delay:.15s;}
+  #loader .dots span:nth-child(3){animation-delay:.3s;}
+  @keyframes loader-bounce{
+    0%,100%{transform:translateY(0) scaleX(1) scaleY(1);}
+    40%{transform:translateY(-28px) scaleX(.96) scaleY(1.04);}
+    70%{transform:translateY(0) scaleX(1.08) scaleY(.92);}
+    85%{transform:translateY(-5px) scaleX(.99) scaleY(1.01);}
+  }
+  @keyframes loader-shadow{
+    0%,100%{transform:translateX(-50%) scaleX(1);opacity:.24;}
+    40%{transform:translateX(-50%) scaleX(.7);opacity:.1;}
+    70%{transform:translateX(-50%) scaleX(1.08);opacity:.32;}
+    85%{transform:translateX(-50%) scaleX(.92);opacity:.2;}
+  }
+  @keyframes loader-dot{
+    from{transform:translateY(0);opacity:.6;}
+    to{transform:translateY(-8px);opacity:1;}
+  }
+  #loader.done{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .4s ease,visibility .4s ease;}
 
   /* ---------- navbar ---------- */
   header{
